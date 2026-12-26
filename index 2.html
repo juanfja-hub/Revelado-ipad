@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Revelado">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#040814">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIlx1MDBiZlF1aVx1MDBlOW4gcXVpZXJlIHNlciBSRVZFTEFETz8iLCAic2hvcnRfbmFtZSI6ICJSZXZlbGFkbyIsICJzdGFydF91cmwiOiAiLiIsICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLCAiYmFja2dyb3VuZF9jb2xvciI6ICIjMDIwNDBiIiwgInRoZW1lX2NvbG9yIjogIiMwNDA4MTQiLCAiaWNvbnMiOiBbeyJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQXhPVElnTVRreUlqNDhjbVZqZENCM2FXUjBhRDBpTVRreUlpQm9aV2xuYUhROUlqRTVNaUlnY25nOUlqUXlJaUJtYVd4c1BTSWpNRFl4TURKaUlpOCtQR05wY21Oc1pTQmplRDBpT1RZaUlHTjVQU0k1TmlJZ2NqMGlOalFpSUdacGJHdzlJaU14WkRRME9XVWlJSE4wY205clpUMGlJMlptWlRZNFppSWdjM1J5YjJ0bExYZHBaSFJvUFNJMklpOCtQSFJsZUhRZ2VEMGlPVFlpSUhrOUlqRXlNaUlnZEdWNGRDMWhibU5vYjNJOUltMXBaR1JzWlNJZ1ptOXVkQzFtWVcxcGJIazlJa2RsYjNKbmFXRXNjMlZ5YVdZaUlHWnZiblF0YzJsNlpUMGlOemdpSUdadmJuUXRkMlZwWjJoMFBTSmliMnhrSWlCbWFXeHNQU0lqWm1abU1HSXpJajVTUEM5MFpYaDBQand2YzNablBnPT0iLCAic2l6ZXMiOiAiMTkyeDE5MiIsICJ0eXBlIjogImltYWdlL3N2Zyt4bWwifV19">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjMDYxMDJiIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNjQiIGZpbGw9IiMxZDQ0OWUiIHN0cm9rZT0iI2ZmZTY4ZiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHRleHQgeD0iOTYiIHk9IjEyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNzgiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmMGIzIj5SPC90ZXh0Pjwvc3ZnPg==">
+<title>¿Quién quiere ser REVELADO?</title>
+<style>
+  :root {
+    --bg-deep: #02040b;
+    --bg-mid: #081538;
+    --panel: rgba(7, 17, 46, 0.84);
+    --panel-border: rgba(245, 200, 76, 0.36);
+    --gold: #e6b843;
+    --gold-bright: #fff0b3;
+    --cyan: #56ccf2;
+    --text: #f8fafc;
+    --muted: #9fb0cc;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+    background:
+      radial-gradient(ellipse 95% 60% at 50% -10%, rgba(53, 114, 240, 0.42) 0%, rgba(9, 22, 58, 0.86) 52%, #02040b 100%);
+    color: var(--text);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(245, 200, 76, 0.08) 0%, transparent 55%),
+      linear-gradient(to right, rgba(245, 200, 76, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(245, 200, 76, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 64px 64px, 64px 64px;
+  }
+  .app {
+    display: flex; flex-direction: column; height: 100dvh; width: 100%;
+    padding-top: var(--safe-top); padding-bottom: var(--safe-bottom);
+    position: relative; z-index: 1;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 18px;
+    background: linear-gradient(180deg, rgba(5, 11, 28, 0.92), rgba(4, 9, 22, 0.76));
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(245, 200, 76, 0.25);
+    z-index: 10; flex-shrink: 0;
+  }
+  .brand {
+    font-family: "Cinzel", Georgia, serif;
+    font-weight: 800; letter-spacing: 0.1em; font-size: 14px;
+    background: linear-gradient(180deg, #fff3c4 0%, #e5b43c 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    white-space: nowrap;
+  }
+  .hud-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+  .pill {
+    background: linear-gradient(180deg, rgba(16, 34, 82, 0.88), rgba(7, 16, 42, 0.92));
+    border: 1px solid rgba(245, 200, 76, 0.34);
+    border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700;
+  }
+  button {
+    font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+    font-weight: 700; border: none; cursor: pointer; border-radius: 14px;
+    transition: transform 0.12s ease, box-shadow 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
+  }
+  button:active { transform: scale(0.97); }
+  button:disabled { opacity: 0.36; cursor: not-allowed; }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.06); color: var(--text);
+    border: 1px solid rgba(245, 200, 76, 0.24); padding: 7px 13px; font-size: 12px;
+    border-radius: 999px;
+  }
+  .btn-gold {
+    background: linear-gradient(180deg, #fff0b3 0%, #eab93e 52%, #b57d10 100%);
+    color: #160f02; padding: 14px 36px; font-size: 16px; border-radius: 999px;
+    letter-spacing: 0.06em;
+    box-shadow: 0 10px 34px rgba(230, 184, 67, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+  .screen { display: none; flex: 1; min-height: 0; overflow-y: auto; padding: 18px; }
+  .screen.active { display: flex; flex-direction: column; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Portada elegante de plató */
+  .home-wrap { margin: auto; max-width: 680px; width: 100%; text-align: center; padding: 24px 16px; }
+  .medallion {
+    width: 144px; height: 144px; margin: 0 auto 24px; border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 24%, rgba(128, 192, 255, 0.45), transparent 55%),
+      radial-gradient(circle at 50% 62%, #1d449e 0%, #06102b 76%);
+    border: 2px solid rgba(255, 230, 143, 0.9);
+    display: grid; place-items: center;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 58px; font-weight: 900; color: var(--gold-bright);
+    box-shadow:
+      0 0 0 7px rgba(245, 200, 76, 0.1),
+      0 0 68px rgba(56, 189, 248, 0.26),
+      0 20px 52px rgba(0, 0, 0, 0.72),
+      inset 0 2px 14px rgba(255, 255, 255, 0.28);
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(28px, 5vw, 46px); font-weight: 900;
+    letter-spacing: 0.07em;
+    background: linear-gradient(180deg, #ffffff 0%, #ffe68f 48%, #d6a22b 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    color: var(--muted); margin: 0 auto 28px; max-width: 560px;
+    font-size: 14px; line-height: 1.62; font-weight: 500;
+  }
+  .home-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+
+  /* Juego */
+  .game-layout {
+    display: grid; grid-template-columns: 1fr 228px; gap: 16px;
+    height: 100%; min-height: 0; max-width: 1200px; width: 100%; margin: 0 auto;
+  }
+  @media (max-width: 860px) { .game-layout { grid-template-columns: 1fr; } .ladder-panel { display: none; } }
+  .stage { display: flex; flex-direction: column; justify-content: space-between; gap: 13px; min-height: 0; }
+  .lifelines { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .life-btn {
+    background: linear-gradient(180deg, rgba(22, 48, 112, 0.94), rgba(9, 20, 52, 0.96));
+    border: 1px solid rgba(245, 200, 76, 0.6); color: var(--gold-bright);
+    padding: 8px 16px; font-size: 12px; border-radius: 999px;
+  }
+  .life-btn.used { opacity: 0.3; text-decoration: line-through; }
+  .life-btn.repesca {
+    background: linear-gradient(180deg, rgba(154, 52, 18, 0.94), rgba(67, 20, 7, 0.96));
+    border-color: rgba(251, 146, 60, 0.88); color: #ffedd5;
+  }
+  .question-box {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, transparent 28%),
+      linear-gradient(180deg, rgba(15, 35, 86, 0.95), rgba(5, 13, 34, 0.99));
+    border: 1.5px solid rgba(245, 200, 76, 0.72);
+    border-radius: 999px; padding: 28px 34px; text-align: center;
+    flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 138px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), inset 0 0 38px rgba(86, 204, 242, 0.07);
+  }
+  @media (max-width: 700px) { .question-box { border-radius: 28px; padding: 22px 18px; } }
+  .q-meta { font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 8px; font-weight: 800; }
+  .q-text { font-size: clamp(19px, 2.8vw, 28px); font-weight: 700; line-height: 1.34; }
+  .suspense-bar { text-align: center; font-size: 13px; color: var(--gold-bright); min-height: 22px; font-weight: 700; }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  @media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
+  .opt-btn {
+    background: linear-gradient(180deg, rgba(16, 36, 88, 0.94), rgba(7, 15, 38, 0.97));
+    border: 1px solid rgba(245, 200, 76, 0.48);
+    color: var(--text); padding: 15px 20px; text-align: left; font-size: 15px; border-radius: 999px;
+    display: flex; align-items: center; gap: 12px; min-height: 60px;
+  }
+  .opt-letter {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(245, 200, 76, 0.14); border: 1px solid rgba(245, 200, 76, 0.5);
+    color: var(--gold-bright); font-weight: 900; font-size: 13px;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .opt-btn.pending { border-color: #fbbf24; background: linear-gradient(180deg, #b45309, #451a03); box-shadow: 0 0 24px rgba(251, 191, 36, 0.42); }
+  .opt-btn.correct { border-color: #4ade80; background: linear-gradient(180deg, #16a34a, #052e16); box-shadow: 0 0 24px rgba(74, 222, 128, 0.35); }
+  .opt-btn.wrong { border-color: #f87171; background: linear-gradient(180deg, #dc2626, #450a0a); }
+  .opt-btn.eliminated { opacity: 0.16; pointer-events: none; }
+
+  .ladder-panel {
+    background: var(--panel); backdrop-filter: blur(12px);
+    border: 1px solid var(--panel-border); border-radius: 22px; padding: 12px;
+    overflow-y: auto; display: flex; flex-direction: column-reverse; gap: 3px;
+  }
+  .ladder-row { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 10px; font-size: 12px; color: var(--muted); }
+  .ladder-row.milestone { color: var(--gold-bright); font-weight: 800; border-bottom: 1px solid rgba(245, 200, 76, 0.18); }
+  .ladder-row.current { background: linear-gradient(90deg, #c68c14, #ffe38a); color: #140d02; font-weight: 900; }
+  .ladder-row.cleared { color: #86efac; }
+
+  /* Editor */
+  .editor-wrap { max-width: 960px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab-btn { padding: 9px 16px; background: rgba(255, 255, 255, 0.07); color: var(--text); font-size: 13px; border-radius: 999px; border: 1px solid rgba(245, 200, 76, 0.2); }
+  .tab-btn.active { background: linear-gradient(180deg, #ffe38a, #d49b1a); color: #140e02; border-color: transparent; }
+  .card { background: var(--panel); backdrop-filter: blur(12px); border: 1px solid var(--panel-border); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  input, select, textarea { width: 100%; background: rgba(3, 8, 22, 0.9); color: var(--text); border: 1px solid rgba(245, 200, 76, 0.32); border-radius: 12px; padding: 10px 13px; font-family: inherit; font-size: 14px; }
+  .q-list { display: flex; flex-direction: column; gap: 7px; max-height: 45vh; overflow-y: auto; }
+  .q-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.06); padding: 10px 13px; border-radius: 14px; font-size: 13px; }
+
+  .overlay { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(2, 5, 15, 0.9); backdrop-filter: blur(12px); align-items: center; justify-content: center; padding: 20px; }
+  .overlay.active { display: flex; }
+  .modal { max-width: 540px; width: 100%; text-align: center; background: linear-gradient(180deg, rgba(18, 40, 98, 0.97), rgba(5, 12, 32, 0.99)); border: 1.5px solid rgba(245, 200, 76, 0.8); border-radius: 30px; padding: 30px 24px; }
+  .milestone-title { font-family: "Cinzel", Georgia, serif; font-size: clamp(32px, 7vw, 56px); font-weight: 900; color: var(--gold-bright); letter-spacing: 0.08em; margin: 0 0 12px; }
+  .toast { position: fixed; bottom: calc(18px + var(--safe-bottom)); left: 50%; transform: translateX(-50%); background: rgba(8, 17, 42, 0.96); border: 1px solid var(--gold); color: var(--gold-bright); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 90; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+  .toast.show { opacity: 1; }
+
+  html, body, .app, .screen, .home-wrap, .home-actions { pointer-events: auto; touch-action: manipulation; }
+  .overlay:not(.active) { pointer-events: none; display: none; }
+  .overlay.active { pointer-events: auto; display: flex; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">¿QUIÉN QUIERE SER REVELADO?</div>
+    <div class="hud-group">
+      <div class="pill" id="hudLives">❤️❤️</div>
+      <div class="pill" id="hudLevel">Nivel 1/15</div>
+      <div class="pill" id="hudScore">0 pts</div>
+      <button class="btn-ghost" id="btnSound" type="button">🔊</button>
+      <button class="btn-ghost" id="btnEditorTop" type="button">Editor</button>
+      <button class="btn-ghost" id="btnHomeTop" type="button">Inicio</button>
+    </div>
+  </header>
+
+  <section class="screen active" id="screenHome">
+    <div class="home-wrap">
+      <div class="medallion">R</div>
+      <h1>¿QUIÉN QUIERE SER REVELADO?</h1>
+      <p class="subtitle">
+        Edición iPad · 15 rondas (1-3 Fácil, 4-7 Normal, 8-11 Difícil, 12-15 Muy Difícil) · Sin repeticiones · 2 vidas · Repesca ilimitada · Hitos GLOBOS, 3 EN RAYA y REVELACIÓN.
+      </p>
+      <div class="home-actions">
+        <button class="btn-gold" id="btnPlay" type="button">▶ JUGAR</button>
+        <button class="btn-ghost" id="btnOpenEditor" type="button">✏️ Editor de Preguntas y Retos</button>
+        <button class="btn-ghost" id="btnResetHistory" type="button">🧹 Limpiar Historial</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screenGame">
+    <div class="game-layout">
+      <div class="stage">
+        <div class="lifelines">
+          <button class="life-btn" id="life5050" type="button">50:50</button>
+          <button class="life-btn" id="lifePhone" type="button">📞 Llamada</button>
+          <button class="life-btn" id="lifeAudience" type="button">👥 Público</button>
+          <button class="life-btn repesca" id="lifeRepesca" type="button">🔥 Repesca</button>
+        </div>
+        <div class="question-box">
+          <div class="q-meta" id="qMeta">Pregunta 1</div>
+          <div class="q-text" id="qText">Cargando...</div>
+        </div>
+        <div class="suspense-bar" id="suspenseBar">Toca una opción para marcar · Toca de nuevo para confirmar</div>
+        <div class="options-grid" id="optionsGrid"></div>
+      </div>
+      <aside class="ladder-panel" id="ladderPanel"></aside>
+    </div>
+  </section>
+
+  <section class="screen" id="screenEditor">
+    <div class="editor-wrap">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabQuestions" type="button">Preguntas</button>
+        <button class="tab-btn" id="tabChallenges" type="button">Retos Repesca</button>
+        <button class="btn-ghost" id="btnExportJson" type="button">⬇ Exportar JSON</button>
+        <button class="btn-ghost" id="btnResetDefaults" type="button">↺ Restaurar Todo</button>
+      </div>
+      <div class="card" id="panelQuestions">
+        <input id="qInputText" placeholder="Escribe la pregunta...">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input id="qOpt0" placeholder="Opción A">
+          <input id="qOpt1" placeholder="Opción B">
+          <input id="qOpt2" placeholder="Opción C">
+          <input id="qOpt3" placeholder="Opción D">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          <select id="qCorrect">
+            <option value="0">Correcta: A</option>
+            <option value="1">Correcta: B</option>
+            <option value="2">Correcta: C</option>
+            <option value="3">Correcta: D</option>
+          </select>
+          <select id="qTier">
+            <option value="easy">Fácil (1-3)</option>
+            <option value="normal">Normal (4-7)</option>
+            <option value="hard">Difícil (8-11)</option>
+            <option value="extreme">Muy Difícil (12-15)</option>
+          </select>
+          <select id="qCat">
+            <option value="general">General</option>
+            <option value="disney">Disney</option>
+            <option value="gaming">Videojuegos</option>
+            <option value="sports">Deportes</option>
+            <option value="art">Arte</option>
+            <option value="movies">Películas</option>
+          </select>
+        </div>
+        <button class="btn-gold" id="btnAddQuestion" type="button" style="padding:10px 16px;font-size:15px;">+ Añadir Pregunta</button>
+        <div class="q-list" id="questionsList"></div>
+      </div>
+      <div class="card" id="panelChallenges" style="display:none;">
+        <div style="display:flex;gap:8px;">
+          <input id="cInputText" placeholder="Nuevo reto divertido para la Repesca...">
+          <button class="btn-gold" id="btnAddChallenge" type="button" style="padding:10px 16px;font-size:14px;white-space:nowrap;">+ Añadir</button>
+        </div>
+        <div class="q-list" id="challengesList"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="overlayModal"><div class="modal" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  const STORAGE_KEYS = {
+    questions: 'revelado_questions_v7_8',
+    challenges: 'revelado_challenges_v7_8',
+    used: 'millonario_usadas_v7',
+    sound: 'revelado_sound_v7_8'
+  };
+
+  const LADDER = [
+    { level: 1, points: 100, tier: 'easy' },
+    { level: 2, points: 200, tier: 'easy' },
+    { level: 3, points: 300, tier: 'easy' },
+    { level: 4, points: 500, tier: 'normal' },
+    { level: 5, points: 1000, tier: 'normal', milestone: 'GLOBOS' },
+    { level: 6, points: 2000, tier: 'normal' },
+    { level: 7, points: 4000, tier: 'normal' },
+    { level: 8, points: 8000, tier: 'hard' },
+    { level: 9, points: 16000, tier: 'hard' },
+    { level: 10, points: 32000, tier: 'hard', milestone: '3 EN RAYA' },
+    { level: 11, points: 64000, tier: 'hard' },
+    { level: 12, points: 125000, tier: 'extreme' },
+    { level: 13, points: 250000, tier: 'extreme' },
+    { level: 14, points: 500000, tier: 'extreme' },
+    { level: 15, points: 1000000, tier: 'extreme', milestone: 'REVELACIÓN' }
+  ];
+
+  const DEFAULT_CHALLENGES = [
+    'Llevar una galleta desde la frente hasta la boca sin usar las manos.',
+    'Hacer el baile de la gallina durante 20 segundos sin reírte.',
+    'Hacer 10 sentadillas cantando Cumpleaños Feliz en voz alta.',
+    'Narrar como locutor de radio deportivo cómo bebes un vaso de agua.',
+    'Imitar a un T-Rex intentando coger algo del suelo sin doblar las muñecas.',
+    'Decir un trabalenguas rápido tres veces sin equivocarte.',
+    'Actuar una escena dramática de telenovela mirando a una cuchara.',
+    'Mantener una cuchara equilibrada en la nariz durante 10 segundos.'
+  ];
+
+  const DEFAULT_QUESTIONS = [
+    // FÁCIL (1-3)
+    { id: 'e1', tier: 'easy', cat: 'disney', q: '¿Cómo se llama el ratón más famoso de Disney?', opts: ['Mickey', 'Donald', 'Goofy', 'Pluto'], ans: 0 },
+    { id: 'e2', tier: 'easy', cat: 'disney', q: '¿Qué animal es Simba en El Rey León?', opts: ['Un tigre', 'Un león', 'Un leopardo', 'Un guepardo'], ans: 1 },
+    { id: 'e3', tier: 'easy', cat: 'gaming', q: '¿De qué color es la gorra principal de Mario?', opts: ['Verde', 'Azul', 'Roja', 'Amarilla'], ans: 2 },
+    { id: 'e4', tier: 'easy', cat: 'sports', q: '¿Cuántos jugadores titulares tiene un equipo de fútbol en el campo?', opts: ['9', '10', '11', '12'], ans: 2 },
+    { id: 'e5', tier: 'easy', cat: 'general', q: '¿Cuántos días tiene una semana?', opts: ['5', '6', '7', '8'], ans: 2 },
+    { id: 'e6', tier: 'easy', cat: 'movies', q: '¿En qué ciudad vive Spider-Man en los cómics?', opts: ['Chicago', 'Nueva York', 'Miami', 'Boston'], ans: 1 },
+    { id: 'e7', tier: 'easy', cat: 'general', q: '¿Cuál es el satélite natural de la Tierra?', opts: ['Marte', 'La Luna', 'Venus', 'Júpiter'], ans: 1 },
+    { id: 'e8', tier: 'easy', cat: 'general', q: '¿Cuántas patas tiene una araña?', opts: ['6', '8', '10', '12'], ans: 1 },
+    { id: 'e9', tier: 'easy', cat: 'disney', q: '¿Qué princesa pierde un zapato de cristal en el baile?', opts: ['Blancanieves', 'Aurora', 'Cenicienta', 'Bella'], ans: 2 },
+    { id: 'e10', tier: 'easy', cat: 'general', q: '¿Cuál es el idioma más hablado en España?', opts: ['Catalán', 'Español', 'Euskera', 'Gallego'], ans: 1 },
+    { id: 'e11', tier: 'easy', cat: 'sports', q: '¿Con qué parte del cuerpo se golpea principalmente la pelota en el tenis?', opts: ['La mano', 'Una raqueta', 'Un bate', 'Un palo'], ans: 1 },
+    { id: 'e12', tier: 'easy', cat: 'gaming', q: '¿Cómo se llama el erizo azul famoso de SEGA?', opts: ['Tails', 'Knuckles', 'Sonic', 'Shadow'], ans: 2 },
+    // NORMAL (4-7)
+    { id: 'n1', tier: 'normal', cat: 'disney', q: '¿Cómo se llama el camaleón de Enredados?', opts: ['Pascal', 'Meeko', 'Flounder', 'Sebastian'], ans: 0 },
+    { id: 'n2', tier: 'normal', cat: 'disney', q: '¿Qué objeto mágico transforma la calabaza en carroza en La Cenicienta?', opts: ['Un espejo', 'Una varita', 'Un anillo', 'Una lámpara'], ans: 1 },
+    { id: 'n3', tier: 'normal', cat: 'art', q: '¿Quién pintó La noche estrellada?', opts: ['Claude Monet', 'Vincent van Gogh', 'Salvador Dalí', 'Rembrandt'], ans: 1 },
+    { id: 'n4', tier: 'normal', cat: 'gaming', q: '¿Cómo se llama la espada maestra de Link en Zelda?', opts: ['Excalibur', 'Espada Maestra', 'Andúril', 'Masamune'], ans: 1 },
+    { id: 'n5', tier: 'normal', cat: 'sports', q: '¿Cada cuántos años se celebran los Juegos Olímpicos de verano?', opts: ['2', '3', '4', '5'], ans: 2 },
+    { id: 'n6', tier: 'normal', cat: 'movies', q: '¿Quién dirigió Parque Jurásico (1993)?', opts: ['James Cameron', 'Steven Spielberg', 'Ridley Scott', 'George Lucas'], ans: 1 },
+    { id: 'n7', tier: 'normal', cat: 'general', q: '¿Cuál es el océano más grande de la Tierra?', opts: ['Atlántico', 'Índico', 'Pacífico', 'Ártico'], ans: 2 },
+    { id: 'n8', tier: 'normal', cat: 'art', q: '¿En qué museo de París se expone La Gioconda?', opts: ['Orsay', 'Louvre', 'Pompidou', 'Rodin'], ans: 1 },
+    { id: 'n9', tier: 'normal', cat: 'general', q: '¿Qué planeta es conocido como el Planeta Rojo?', opts: ['Venus', 'Marte', 'Júpiter', 'Mercurio'], ans: 1 },
+    { id: 'n10', tier: 'normal', cat: 'general', q: '¿En qué continente se encuentra Egipto?', opts: ['Asia', 'África', 'Europa', 'América'], ans: 1 },
+    { id: 'n11', tier: 'normal', cat: 'movies', q: '¿En qué saga de cine aparece el personaje de Darth Vader?', opts: ['Star Trek', 'Star Wars', 'Matrix', 'Dune'], ans: 1 },
+    { id: 'n12', tier: 'normal', cat: 'sports', q: '¿Cuántos sets necesita ganar un tenista en un torneo Grand Slam masculino para vencer?', opts: ['2', '3', '4', '5'], ans: 1 },
+    { id: 'n13', tier: 'normal', cat: 'gaming', q: '¿En qué juego aparece el enemigo llamado Creeper?', opts: ['Fortnite', 'Minecraft', 'Roblox', 'Terraria'], ans: 1 },
+    { id: 'n14', tier: 'normal', cat: 'general', q: '¿Cuál es la capital de Italia?', opts: ['Milán', 'Venecia', 'Roma', 'Nápoles'], ans: 2 },
+    // DIFÍCIL (8-11)
+    { id: 'h1', tier: 'hard', cat: 'art', q: '¿Qué escultor renacentista talló el David de mármol en Florencia?', opts: ['Donatello', 'Miguel Ángel', 'Bernini', 'Rafael'], ans: 1 },
+    { id: 'h2', tier: 'hard', cat: 'gaming', q: '¿En qué año se lanzó originalmente Final Fantasy VII en PlayStation?', opts: ['1995', '1997', '1999', '2001'], ans: 1 },
+    { id: 'h3', tier: 'hard', cat: 'sports', q: '¿Qué país ganó el primer Mundial de fútbol en 1930?', opts: ['Brasil', 'Argentina', 'Uruguay', 'Italia'], ans: 2 },
+    { id: 'h4', tier: 'hard', cat: 'movies', q: '¿Qué director de cine rodó Seven Samurai en 1954?', opts: ['Yasujirō Ozu', 'Akira Kurosawa', 'Kenji Mizoguchi', 'Nagisa Ōshima'], ans: 1 },
+    { id: 'h5', tier: 'hard', cat: 'general', q: '¿Cuál es el elemento químico con símbolo W?', opts: ['Bismuto', 'Wolframio', 'Vanadio', 'Renio'], ans: 1 },
+    { id: 'h6', tier: 'hard', cat: 'gaming', q: '¿Cómo se llama el reino donde transcurre Hollow Knight?', opts: ['Hallownest', 'Lordran', 'Yharnam', 'Drangleic'], ans: 0 },
+    { id: 'h7', tier: 'hard', cat: 'general', q: '¿Qué río pasa por la ciudad de El Cairo?', opts: ['Tigris', 'Éufrates', 'Nilo', 'Danubio'], ans: 2 },
+    { id: 'h8', tier: 'hard', cat: 'art', q: '¿Qué pintor español es famoso por sus relojes blandos en La persistencia de la memoria?', opts: ['Picasso', 'Miró', 'Salvador Dalí', 'Goya'], ans: 2 },
+    { id: 'h9', tier: 'hard', cat: 'general', q: '¿Cuál es el hueso más largo del cuerpo humano?', opts: ['Húmero', 'Tibia', 'Fémur', 'Radio'], ans: 2 },
+    { id: 'h10', tier: 'hard', cat: 'movies', q: '¿Quién compuso la música de la trilogía de El Señor de los Anillos?', opts: ['Hans Zimmer', 'Howard Shore', 'John Williams', 'James Horner'], ans: 1 },
+    { id: 'h11', tier: 'hard', cat: 'sports', q: '¿En qué deporte se utiliza el término birdie?', opts: ['Bádminton', 'Golf', 'Tenis', 'Críquet'], ans: 1 },
+    { id: 'h12', tier: 'hard', cat: 'general', q: '¿Qué gas compone aproximadamente el 78% de la atmósfera terrestre?', opts: ['Oxígeno', 'Nitrógeno', 'Argón', 'Dióxido de carbono'], ans: 1 },
+    // MUY DIFÍCIL (12-15)
+    { id: 'x1', tier: 'extreme', cat: 'art', q: '¿En qué año pintó Pablo Picasso el Guernica?', opts: ['1931', '1937', '1941', '1945'], ans: 1 },
+    { id: 'x2', tier: 'extreme', cat: 'general', q: '¿Qué tratado puso fin a la Guerra de los Treinta Años en 1648?', opts: ['Utrecht', 'Westfalia', 'Versalles', 'Nimega'], ans: 1 },
+    { id: 'x3', tier: 'extreme', cat: 'movies', q: '¿Qué compositor creó la banda sonora de Vértigo y Psicosis?', opts: ['Jerry Goldsmith', 'Bernard Herrmann', 'Ennio Morricone', 'John Williams'], ans: 1 },
+    { id: 'x4', tier: 'extreme', cat: 'sports', q: '¿Quién anotó el gol decisivo en la prórroga del Mundial de 2014?', opts: ['Thomas Müller', 'Mario Götze', 'Toni Kroos', 'André Schürrle'], ans: 1 },
+    { id: 'x5', tier: 'extreme', cat: 'gaming', q: '¿Qué estudio desarrolló Chrono Trigger para Super Nintendo?', opts: ['Square', 'Enix', 'HAL Laboratory', 'Atlus'], ans: 0 },
+    { id: 'x6', tier: 'extreme', cat: 'general', q: '¿Cuál es la capital constitucional de Bolivia?', opts: ['La Paz', 'Sucre', 'Cochabamba', 'Santa Cruz'], ans: 1 },
+    { id: 'x7', tier: 'extreme', cat: 'general', q: '¿Qué científico propuso la teoría de la deriva continental en 1912?', opts: ['Charles Lyell', 'Alfred Wegener', 'Alexander von Humboldt', 'Georges Cuvier'], ans: 1 },
+    { id: 'x8', tier: 'extreme', cat: 'art', q: '¿Qué movimiento artístico fundó Filippo Tommaso Marinetti en 1909?', opts: ['Dadaísmo', 'Futurismo', 'Cubismo', 'Surrealismo'], ans: 1 },
+    { id: 'x9', tier: 'extreme', cat: 'general', q: '¿Cuál es el estrecho que separa a España de Marruecos?', opts: ['Bósforo', 'Gibraltar', 'Ormuz', 'Magallanes'], ans: 1 },
+    { id: 'x10', tier: 'extreme', cat: 'gaming', q: '¿Cómo se llama el protagonista de Castlevania: Symphony of the Night?', opts: ['Richter Belmont', 'Alucard', 'Trevor Belmont', 'Simon Belmont'], ans: 1 },
+    { id: 'x11', tier: 'extreme', cat: 'general', q: '¿Qué elemento químico tiene el número atómico 79?', opts: ['Plata', 'Platino', 'Oro', 'Mercurio'], ans: 2 },
+    { id: 'x12', tier: 'extreme', cat: 'movies', q: '¿En qué año se estrenó la película original de Blade Runner?', opts: ['1979', '1982', '1985', '1988'], ans: 1 }
+  ];
+
+  const memStore = new Map();
+  function safeGet(key) { try { return window.localStorage.getItem(key); } catch (_) { return memStore.get(key) || null; } }
+  function safeSet(key, val) { try { window.localStorage.setItem(key, val); } catch (_) { memStore.set(key, val); } }
+  function safeRemove(key) { try { window.localStorage.removeItem(key); } catch (_) { memStore.delete(key); } }
+  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+
+  function loadJson(key, fallback) {
+    try {
+      const raw = safeGet(key);
+      if (!raw) return clone(fallback);
+      const parsed = JSON.parse(raw);
+      return parsed ?? clone(fallback);
+    } catch (_) {
+      safeRemove(key);
+      return clone(fallback);
+    }
+  }
+
+  let audioCtx = null;
+  let soundEnabled = safeGet(STORAGE_KEYS.sound) !== '0';
+  function playTone(freq, duration, type = 'sine', gainVal = 0.08) {
+    if (!soundEnabled) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.value = gainVal;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (_) {}
+  }
+
+  let questions = [], challenges = [], usedIds = new Set(), deck = [];
+  let levelIdx = 0, lives = 2, pendingOpt = null, locked = false, suspenseTimer = null;
+  let lifelines = { fifty: false, phone: false, audience: false }, eliminatedOpts = [];
+
+  const $ = (id) => document.getElementById(id);
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  function showScreen(name) {
+    $('screenHome').classList.toggle('active', name === 'home');
+    $('screenGame').classList.toggle('active', name === 'game');
+    $('screenEditor').classList.toggle('active', name === 'editor');
+  }
+  function normalizeText(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  function ensureData() {
+    questions = loadJson(STORAGE_KEYS.questions, DEFAULT_QUESTIONS);
+    if (!Array.isArray(questions) || questions.length < 15) questions = clone(DEFAULT_QUESTIONS);
+    challenges = loadJson(STORAGE_KEYS.challenges, DEFAULT_CHALLENGES);
+    if (!Array.isArray(challenges) || challenges.length === 0) challenges = clone(DEFAULT_CHALLENGES);
+    const usedArr = loadJson(STORAGE_KEYS.used, []);
+    usedIds = new Set(Array.isArray(usedArr) ? usedArr : []);
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function pickForTier(tier, count, chosenIds) {
+    const pool = questions.filter(q => q.tier === tier && !(q.cat === 'disney' && tier !== 'easy' && tier !== 'normal'));
+    let unused = shuffle(pool.filter(q => !usedIds.has(q.id) && !chosenIds.has(q.id)));
+    if (unused.length < count) {
+      for (const q of pool) usedIds.delete(q.id);
+      safeSet(STORAGE_KEYS.used, JSON.stringify([...usedIds]));
+      unused = shuffle(pool.filter(q => !chosenIds.has(q.id)));
+    }
+    const picked = unused.slice(0, count);
+    while (picked.length < count && pool.length > 0) picked.push(pool[picked.length % pool.length]);
+    for (const q of picked) chosenIds.add(q.id);
+    return picked;
+  }
+  function startGame() {
+    clearTimeout(suspenseTimer);
+    ensureData();
+    const chosen = new Set();
+    deck = [
+      ...pickForTier('easy', 3, chosen),
+      ...pickForTier('normal', 4, chosen),
+      ...pickForTier('hard', 4, chosen),
+      ...pickForTier('extreme', 4, chosen)
+    ];
+    levelIdx = 0; lives = 2; lifelines = { fifty: false, phone: false, audience: false };
+    locked = false; pendingOpt = null; eliminatedOpts = [];
+    for (const q of deck) usedIds.add(q.id);
+    safeSet(STORAGE_KEYS.used, JSON.stringify([...usedIds]));
+    renderLadder(); renderQuestion(); showScreen('game');
+    playTone(523.25, 0.18, 'triangle', 0.08);
+  }
+  function renderLadder() {
+    const panel = $('ladderPanel');
+    panel.innerHTML = '';
+    for (const row of LADDER) {
+      const div = document.createElement('div');
+      div.className = 'ladder-row';
+      if (row.milestone) div.classList.add('milestone');
+      if (row.level - 1 === levelIdx) div.classList.add('current');
+      else if (row.level - 1 < levelIdx) div.classList.add('cleared');
+      div.innerHTML = `<span>Pregunta ${row.level}</span>`;
+      panel.appendChild(div);
+    }
+  }
+  function updateHud() {
+    const cur = LADDER[levelIdx] || LADDER[LADDER.length - 1];
+    $('hudLives').textContent = '❤️'.repeat(lives) || '🖤';
+    $('hudLevel').textContent = `Nivel ${cur.level}/15`;
+    $('hudScore').textContent = `${cur.points.toLocaleString('es-ES')} pts`;
+    $('life5050').classList.toggle('used', lifelines.fifty);
+    $('life5050').disabled = lifelines.fifty || locked;
+    $('lifePhone').classList.toggle('used', lifelines.phone);
+    $('lifePhone').disabled = lifelines.phone || locked;
+    $('lifeAudience').classList.toggle('used', lifelines.audience);
+    $('lifeAudience').disabled = lifelines.audience || locked;
+    $('lifeRepesca').disabled = !(lifelines.fifty || lifelines.phone || lifelines.audience) || locked;
+  }
+  function renderQuestion() {
+    const q = deck[levelIdx];
+    if (!q) return;
+    pendingOpt = null; eliminatedOpts = []; locked = false;
+    updateHud(); renderLadder();
+    $('qMeta').textContent = `Pregunta ${levelIdx + 1} de 15`;
+    $('qText').textContent = q.q;
+    $('suspenseBar').textContent = 'Toca una opción para marcar · Toca de nuevo para confirmar';
+    const letters = ['A', 'B', 'C', 'D'];
+    const grid = $('optionsGrid');
+    grid.innerHTML = '';
+    q.opts.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'opt-btn';
+      btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${opt}</span>`;
+      btn.addEventListener('click', () => handleOptionTap(idx));
+      grid.appendChild(btn);
+    });
+  }
+  function handleOptionTap(idx) {
+    if (locked || eliminatedOpts.includes(idx)) return;
+    const buttons = [...$('optionsGrid').querySelectorAll('.opt-btn')];
+    if (pendingOpt !== idx) {
+      pendingOpt = idx;
+      buttons.forEach(b => b.classList.remove('pending'));
+      buttons[idx].classList.add('pending');
+      $('suspenseBar').textContent = 'Pulsa otra vez para confirmar tu respuesta';
+      playTone(440, 0.08, 'sine', 0.05);
+      return;
+    }
+    locked = true;
+    const delayMs = 3000 + Math.floor(Math.random() * 3001);
+    $('suspenseBar').textContent = `Confirmada... suspense (${Math.round(delayMs / 1000)} s)`;
+    playTone(330, 0.25, 'sawtooth', 0.04);
+    suspenseTimer = setTimeout(() => resolveAnswer(idx), delayMs);
+  }
+  function resolveAnswer(idx) {
+    const q = deck[levelIdx];
+    const buttons = [...$('optionsGrid').querySelectorAll('.opt-btn')];
+    if (idx === q.ans) {
+      buttons[idx].classList.remove('pending'); buttons[idx].classList.add('correct');
+      $('suspenseBar').textContent = '¡Correcto!';
+      playTone(659.25, 0.25, 'triangle', 0.09);
+      const row = LADDER[levelIdx];
+      setTimeout(() => row.milestone ? openMilestone(row.milestone, advanceLevel) : advanceLevel(), 900);
+    } else {
+      buttons[idx].classList.remove('pending'); buttons[idx].classList.add('wrong'); buttons[q.ans].classList.add('correct');
+      playTone(180, 0.4, 'sawtooth', 0.09);
+      setTimeout(() => {
+        if (lives > 0) {
+          lives -= 1; updateHud();
+          showToast(`Fallo — te queda${lives === 1 ? '' : 'n'} ${lives} vida${lives === 1 ? '' : 's'}. Repites pregunta.`);
+          renderQuestion();
+        } else openEndModal(false);
+      }, 1300);
+    }
+  }
+  function advanceLevel() {
+    if (levelIdx + 1 >= LADDER.length) openEndModal(true);
+    else { levelIdx += 1; renderQuestion(); }
+  }
+  function openMilestone(title, onDone) {
+    const box = $('modalBox');
+    box.innerHTML = `<div style="font-size:13px;color:#fbbf24;font-weight:800;letter-spacing:0.18em;margin-bottom:8px;">¡PREMIO DESBLOQUEADO!</div><div class="milestone-title">HAS GANADO ${title}</div><p class="subtitle">¡Enhorabuena! Pulsa continuar para seguir jugando.</p><button class="btn-gold" id="btnMilestoneOk" type="button">Continuar</button>`;
+    const ov = $('overlayModal');
+    ov.style.display = 'flex';
+    ov.classList.add('active');
+    playTone(783.99, 0.45, 'triangle', 0.12);
+    $('btnMilestoneOk').onclick = () => {
+      ov.classList.remove('active');
+      ov.style.display = 'none';
+      onDone();
+    };
+  }
+  function openEndModal(won) {
+    const pts = LADDER[levelIdx].points;
+    const box = $('modalBox');
+    box.innerHTML = `<div class="milestone-title">${won ? 'REVELACIÓN' : 'FIN DEL JUEGO'}</div><p class="subtitle">${won ? '¡Has completado las 15 preguntas!' : `Te quedaste en el nivel ${levelIdx + 1} (${pts.toLocaleString('es-ES')} pts).`}</p><div class="home-actions"><button class="btn-gold" id="btnPlayAgain" type="button">Jugar de nuevo</button><button class="btn-ghost" id="btnBackHome" type="button">Inicio</button></div>`;
+    $('overlayModal').classList.add('active');
+    $('btnPlayAgain').onclick = () => { $('overlayModal').classList.remove('active'); startGame(); };
+    $('btnBackHome').onclick = () => { $('overlayModal').classList.remove('active'); showScreen('home'); };
+  }
+  function use5050() {
+    if (lifelines.fifty || locked) return;
+    const q = deck[levelIdx];
+    eliminatedOpts = shuffle([0, 1, 2, 3].filter(i => i !== q.ans)).slice(0, 2);
+    lifelines.fifty = true;
+    const buttons = [...$('optionsGrid').querySelectorAll('.opt-btn')];
+    for (const i of eliminatedOpts) buttons[i].classList.add('eliminated');
+    updateHud();
+  }
+  function usePhone() {
+    if (lifelines.phone || locked) return;
+    lifelines.phone = true; updateHud();
+    showToast(`📞 Amigo: "Yo diría que es la ${['A','B','C','D'][deck[levelIdx].ans]}"`);
+  }
+  function useAudience() {
+    if (lifelines.audience || locked) return;
+    lifelines.audience = true; updateHud();
+    showToast(`👥 Público: ${['A','B','C','D'][deck[levelIdx].ans]} lidera con un 68%`);
+  }
+  function useRepesca() {
+    const spent = ['fifty', 'phone', 'audience'].filter(k => lifelines[k]);
+    if (spent.length === 0 || locked) return;
+    const challenge = challenges[Math.floor(Math.random() * challenges.length)] || DEFAULT_CHALLENGES[0];
+    const box = $('modalBox');
+    box.innerHTML = `<div style="font-size:13px;color:#fb923c;font-weight:800;letter-spacing:0.1em;margin-bottom:8px;">REPESCA ILIMITADA</div><h2 style="margin:0 0 12px;font-size:22px;">${challenge}</h2><div class="home-actions"><button class="btn-gold" id="btnRepescaWin" type="button">✅ Reto superado</button><button class="btn-ghost" id="btnRepescaFail" type="button">❌ Fallado</button></div>`;
+    $('overlayModal').classList.add('active');
+    $('btnRepescaWin').onclick = () => { lifelines[spent[Math.floor(Math.random() * spent.length)]] = false; $('overlayModal').classList.remove('active'); updateHud(); showToast('¡Comodín recuperado!'); };
+    $('btnRepescaFail').onclick = () => { $('overlayModal').classList.remove('active'); showToast('Sin recuperación esta vez'); };
+  }
+  function renderEditor() {
+    const qList = $('questionsList'); qList.innerHTML = '';
+    questions.forEach((q, idx) => {
+      const row = document.createElement('div'); row.className = 'q-item';
+      row.innerHTML = `<span><strong>[${q.tier}]</strong> ${q.q}</span><button class="btn-ghost" type="button">Borrar</button>`;
+      row.querySelector('button').onclick = () => { questions.splice(idx, 1); safeSet(STORAGE_KEYS.questions, JSON.stringify(questions)); renderEditor(); };
+      qList.appendChild(row);
+    });
+    const cList = $('challengesList'); cList.innerHTML = '';
+    challenges.forEach((c, idx) => {
+      const row = document.createElement('div'); row.className = 'q-item';
+      row.innerHTML = `<span>${c}</span><button class="btn-ghost" type="button">Borrar</button>`;
+      row.querySelector('button').onclick = () => { challenges.splice(idx, 1); safeSet(STORAGE_KEYS.challenges, JSON.stringify(challenges)); renderEditor(); };
+      cList.appendChild(row);
+    });
+  }
+  function bindEvents() {
+    $('btnPlay').addEventListener('click', startGame);
+    $('btnOpenEditor').addEventListener('click', () => { ensureData(); renderEditor(); showScreen('editor'); });
+    $('btnEditorTop').addEventListener('click', () => { ensureData(); renderEditor(); showScreen('editor'); });
+    $('btnHomeTop').addEventListener('click', () => showScreen('home'));
+    $('btnResetHistory').addEventListener('click', () => { usedIds.clear(); safeSet(STORAGE_KEYS.used, '[]'); showToast('Historial limpio'); });
+    $('btnSound').addEventListener('click', () => { soundEnabled = !soundEnabled; safeSet(STORAGE_KEYS.sound, soundEnabled ? '1' : '0'); $('btnSound').textContent = soundEnabled ? '🔊' : '🔇'; });
+    $('life5050').addEventListener('click', use5050);
+    $('lifePhone').addEventListener('click', usePhone);
+    $('lifeAudience').addEventListener('click', useAudience);
+    $('lifeRepesca').addEventListener('click', useRepesca);
+    $('tabQuestions').addEventListener('click', () => { $('tabQuestions').classList.add('active'); $('tabChallenges').classList.remove('active'); $('panelQuestions').style.display = 'flex'; $('panelChallenges').style.display = 'none'; });
+    $('tabChallenges').addEventListener('click', () => { $('tabChallenges').classList.add('active'); $('tabQuestions').classList.remove('active'); $('panelChallenges').style.display = 'flex'; $('panelQuestions').style.display = 'none'; });
+    $('btnAddQuestion').addEventListener('click', () => {
+      const q = $('qInputText').value.trim();
+      const opts = [$('qOpt0').value.trim(), $('qOpt1').value.trim(), $('qOpt2').value.trim(), $('qOpt3').value.trim()];
+      if (!q || opts.some(o => !o)) return showToast('Completa pregunta y 4 opciones');
+      if (questions.some(item => normalizeText(item.q) === normalizeText(q))) return showToast('Pregunta duplicada');
+      questions.unshift({ id: 'custom_' + Date.now(), tier: $('qTier').value, cat: $('qCat').value, q, opts, ans: Number($('qCorrect').value) });
+      safeSet(STORAGE_KEYS.questions, JSON.stringify(questions));
+      $('qInputText').value = ''; $('qOpt0').value = $('qOpt1').value = $('qOpt2').value = $('qOpt3').value = '';
+      renderEditor(); showToast('Pregunta añadida');
+    });
+    $('btnAddChallenge').addEventListener('click', () => {
+      const c = $('cInputText').value.trim(); if (!c) return;
+      challenges.unshift(c); safeSet(STORAGE_KEYS.challenges, JSON.stringify(challenges));
+      $('cInputText').value = ''; renderEditor(); showToast('Reto añadido');
+    });
+    $('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ questions, challenges }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'revelado-backup.json'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    $('btnResetDefaults').addEventListener('click', () => {
+      questions = clone(DEFAULT_QUESTIONS); challenges = clone(DEFAULT_CHALLENGES); usedIds.clear();
+      safeSet(STORAGE_KEYS.questions, JSON.stringify(questions)); safeSet(STORAGE_KEYS.challenges, JSON.stringify(challenges)); safeSet(STORAGE_KEYS.used, '[]');
+      renderEditor(); showToast('Todo restaurado');
+    });
+  }
+
+  try { ensureData(); $('btnSound').textContent = soundEnabled ? '🔊' : '🔇'; bindEvents(); } catch (_) {}
+})();
+
+  function unlockAudio() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!window.__reveladoCtx) window.__reveladoCtx = new Ctx();
+      if (window.__reveladoCtx.state === 'suspended') {
+        window.__reveladoCtx.resume().catch(function(){});
+      }
+    } catch (_) {}
+  }
+  ['pointerdown','touchstart','keydown'].forEach(function(ev){
+    window.addEventListener(ev, unlockAudio, { passive: true });
+  });
+
+</script>
+<script>
+(function() {
+  function ensurePlayWorks() {
+    var ov = document.getElementById('overlayModal');
+    if (ov && !ov.classList.contains('active')) {
+      ov.style.display = 'none';
+    }
+    var playBtn = document.getElementById('btnPlay');
+    if (playBtn && !playBtn.__reveladoBound) {
+      playBtn.__reveladoBound = true;
+      playBtn.addEventListener('click', function(e) {
+        if (ov) { ov.classList.remove('active'); ov.style.display = 'none'; }
+        var home = document.getElementById('screenHome');
+        var game = document.getElementById('screenGame');
+        if (home) home.classList.remove('active');
+        if (game) game.classList.add('active');
+      }, false);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ensurePlayWorks, { once: true });
+  } else {
+    ensurePlayWorks();
+  }
+})();
+</script>
+
+<script>
+(function() {
+  if (window.__reveladoAudioEngine) return;
+  window.__reveladoAudioEngine = true;
+
+  var Ctx = window.AudioContext || window.webkitAudioContext;
+  var ctx = null;
+  var masterGain = null;
+  var mode = 'none'; // 'none' | 'intro' | 'suspense' | 'expectation'
+  var stepTimer = null;
+  var droneOscs = [];
+  var stepIdx = 0;
+  var unlocked = false;
+
+  function isMuted() {
+    var btn = document.getElementById('btnSound');
+    if (btn && btn.textContent && btn.textContent.indexOf('🔇') !== -1) return true;
+    try { return window.localStorage.getItem('revelado_sound_v7_8') === '0'; } catch (_) { return false; }
+  }
+
+  function ensureCtx() {
+    if (!Ctx) return null;
+    if (!ctx) {
+      ctx = new Ctx();
+      masterGain = ctx.createGain();
+      masterGain.gain.value = 0.28;
+      masterGain.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(function(){});
+    }
+    return ctx;
+  }
+
+  function stopDrone() {
+    droneOscs.forEach(function(item) {
+      try {
+        item.g.gain.exponentialRampToValueAtTime(0.0001, (ctx ? ctx.currentTime : 0) + 0.25);
+        item.o.stop((ctx ? ctx.currentTime : 0) + 0.3);
+      } catch (_) {}
+    });
+    droneOscs = [];
+  }
+
+  function startDrone(baseFreq, vol) {
+    stopDrone();
+    if (isMuted()) return;
+    var c = ensureCtx();
+    if (!c || !masterGain) return;
+    try {
+      var now = c.currentTime;
+      [baseFreq, baseFreq * 1.498, baseFreq * 2].forEach(function(f, i) {
+        var o = c.createOscillator();
+        var filter = c.createBiquadFilter();
+        var g = c.createGain();
+        o.type = i === 0 ? 'sawtooth' : 'triangle';
+        o.frequency.setValueAtTime(f, now);
+        o.detune.setValueAtTime(i === 1 ? -5 : (i === 2 ? 4 : 0), now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(i === 0 ? 220 : 380, now);
+
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(vol / (i + 1), now + 0.5);
+
+        o.connect(filter);
+        filter.connect(g);
+        g.connect(masterGain);
+        o.start(now);
+        droneOscs.push({ o: o, g: g });
+      });
+    } catch (_) {}
+  }
+
+  function playNote(freq, dur, type, vol, cutoff) {
+    if (isMuted()) return;
+    var c = ensureCtx();
+    if (!c || !masterGain) return;
+    try {
+      var now = c.currentTime;
+      var osc = c.createOscillator();
+      var filter = c.createBiquadFilter();
+      var g = c.createGain();
+      osc.type = type || 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(cutoff || 900, now);
+
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(vol || 0.08, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      osc.connect(filter);
+      filter.connect(g);
+      g.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + dur + 0.03);
+    } catch (_) {}
+  }
+
+  function clearTimer() {
+    if (stepTimer) {
+      clearInterval(stepTimer);
+      stepTimer = null;
+    }
+  }
+
+  function setMode(nextMode) {
+    if (mode === nextMode && (stepTimer || droneOscs.length)) return;
+    mode = nextMode;
+    stepIdx = 0;
+    clearTimer();
+    stopDrone();
+    if (mode === 'none' || isMuted()) return;
+
+    if (mode === 'intro') {
+      // Colchón envolvente estilo plató de televisión + pulso dramático
+      startDrone(55, 0.14);
+      var introSeq = [110, 130.81, 146.83, 164.81, 146.83, 130.81];
+      var tickIntro = function() {
+        if (isMuted() || mode !== 'intro') return;
+        var n = introSeq[stepIdx % introSeq.length];
+        playNote(n * 2, 0.55, 'triangle', 0.06, 700);
+        if (stepIdx % 2 === 0) playNote(55, 0.28, 'sine', 0.14, 180); // latido grave
+        stepIdx++;
+      };
+      tickIntro();
+      stepTimer = setInterval(tickIntro, 520);
+    } else if (mode === 'suspense') {
+      // Ambiente envolvente tipo "¿Quién quiere ser millonario?": grave constante + tic-tac tenue
+      startDrone(48.99, 0.18); // Sol grave
+      var tickSusp = function() {
+        if (isMuted() || mode !== 'suspense') return;
+        playNote(73.42, 0.18, 'sine', 0.09, 260);
+        if (stepIdx % 2 === 1) {
+          playNote(196.00, 0.35, 'triangle', 0.028, 520);
+        }
+        stepIdx++;
+      };
+      tickSusp();
+      stepTimer = setInterval(tickSusp, 750);
+    } else if (mode === 'expectation') {
+      // Tensión creciente tras confirmar respuesta (máximo 6 s)
+      startDrone(55, 0.22);
+      var expSeq = [110, 116.54, 123.47, 130.81, 138.59, 146.83, 155.56, 164.81];
+      var tickExp = function() {
+        if (isMuted() || mode !== 'expectation') return;
+        var f = expSeq[Math.min(stepIdx, expSeq.length - 1)];
+        playNote(f, 0.22, 'sawtooth', 0.05, 500 + stepIdx * 90);
+        playNote(f * 2, 0.2, 'triangle', 0.04, 1000);
+        stepIdx++;
+      };
+      tickExp();
+      stepTimer = setInterval(tickExp, 320);
+    }
+  }
+
+  function syncModeFromUI() {
+    var home = document.getElementById('screenHome');
+    var game = document.getElementById('screenGame');
+    var suspBar = document.getElementById('suspenseBar');
+    if (game && game.classList.contains('active')) {
+      var txt = suspBar ? (suspBar.textContent || '') : '';
+      if (txt.toLowerCase().indexOf('suspense') !== -1 || txt.toLowerCase().indexOf('confirmada') !== -1) {
+        setMode('expectation');
+      } else {
+        setMode('suspense');
+      }
+    } else if (home && home.classList.contains('active')) {
+      setMode('intro');
+    } else {
+      setMode('none');
+    }
+  }
+
+  function unlockAndSync() {
+    unlocked = true;
+    ensureCtx();
+    syncModeFromUI();
+  }
+
+  ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(function(ev) {
+    window.addEventListener(ev, unlockAndSync, { passive: true });
+  });
+
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.closest && t.closest('#btnSound')) {
+      setTimeout(function() {
+        if (isMuted()) {
+          clearTimer();
+          stopDrone();
+        } else if (unlocked) {
+          var prev = mode;
+          mode = 'none';
+          setMode(prev === 'none' ? 'intro' : prev);
+          syncModeFromUI();
+        }
+      }, 40);
+      return;
+    }
+    if (t.closest && t.closest('#btnPlay')) {
+      setTimeout(function() { setMode('suspense'); }, 60);
+    }
+    if (t.closest && t.closest('#optionsGrid .opt-btn')) {
+      setTimeout(syncModeFromUI, 80);
+    }
+    if (t.closest && (t.closest('#btnHomeTop') || t.closest('#btnBackHome'))) {
+      setTimeout(function() { setMode('intro'); }, 60);
+    }
+  }, true);
+
+  var obsTarget = document.getElementById('suspenseBar');
+  if (obsTarget && window.MutationObserver) {
+    new MutationObserver(function() {
+      if (unlocked) syncModeFromUI();
+    }).observe(obsTarget, { childList: true, characterData: true, subtree: true });
+  }
+
+  window.addEventListener('DOMContentLoaded', function() {
+    setTimeout(syncModeFromUI, 120);
+  });
+})();
+</script>
+
+</body>
+</html>
