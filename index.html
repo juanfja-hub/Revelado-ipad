@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIlx1MDBiZlF1aVx1MDBlOW4gcXVpZXJlIHNlciBSRVZFTEFETz8iLCAic2hvcnRfbmFtZSI6ICJSZXZlbGFkbyIsICJzdGFydF91cmwiOiAiLiIsICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLCAiYmFja2dyb3VuZF9jb2xvciI6ICIjMDIwNDBiIiwgInRoZW1lX2NvbG9yIjogIiMwNDA4MTQiLCAiaWNvbnMiOiBbeyJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQXhPVElnTVRreUlqNDhjbVZqZENCM2FXUjBhRDBpTVRreUlpQm9aV2xuYUhROUlqRTVNaUlnY25nOUlqUXlJaUJtYVd4c1BTSWpNRFl4TURKaUlpOCtQR05wY21Oc1pTQmplRDBpT1RZaUlHTjVQU0k1TmlJZ2NqMGlOalFpSUdacGJHdzlJaU14WkRRME9XVWlJSE4wY205clpUMGlJMlptWlRZNFppSWdjM1J5YjJ0bExYZHBaSFJvUFNJMklpOCtQSFJsZUhRZ2VEMGlPVFlpSUhrOUlqRXlNaUlnZEdWNGRDMWhibU5vYjNJOUltMXBaR1JzWlNJZ1ptOXVkQzFtWVcxcGJIazlJa2RsYjNKbmFXRXNjMlZ5YVdZaUlHWnZiblF0YzJsNlpUMGlOemdpSUdadmJuUXRkMlZwWjJoMFBTSmliMnhrSWlCbWFXeHNQU0lqWm1abU1HSXpJajVTUEM5MFpYaDBQand2YzNablBnPT0iLCAic2l6ZXMiOiAiMTkyeDE5MiIsICJ0eXBlIjogImltYWdlL3N2Zyt4bWwifV19">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQyIiBmaWxsPSIjMDYxMDJiIi8+PGNpcmNsZSBjeD0iOTYiIGN5PSI5NiIgcj0iNjQiIGZpbGw9IiMxZDQ0OWUiIHN0cm9rZT0iI2ZmZTY4ZiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHRleHQgeD0iOTYiIHk9IjEyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNzgiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZmZmMGIzIj5SPC90ZXh0Pjwvc3ZnPg==">
 <title>¿Quién quiere ser REVELADO?</title>
 <style>
   :root {
@@ -198,6 +200,10 @@
   .milestone-title { font-family: "Cinzel", Georgia, serif; font-size: clamp(32px, 7vw, 56px); font-weight: 900; color: var(--gold-bright); letter-spacing: 0.08em; margin: 0 0 12px; }
   .toast { position: fixed; bottom: calc(18px + var(--safe-bottom)); left: 50%; transform: translateX(-50%); background: rgba(8, 17, 42, 0.96); border: 1px solid var(--gold); color: var(--gold-bright); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 90; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
   .toast.show { opacity: 1; }
+
+  html, body, .app, .screen, .home-wrap, .home-actions { pointer-events: auto; touch-action: manipulation; }
+  .overlay:not(.active) { pointer-events: none; display: none; }
+  .overlay.active { pointer-events: auto; display: flex; }
 </style>
 </head>
 <body>
@@ -685,5 +691,210 @@
   });
 
 </script>
+<script>
+(function() {
+  function ensurePlayWorks() {
+    var ov = document.getElementById('overlayModal');
+    if (ov && !ov.classList.contains('active')) {
+      ov.style.display = 'none';
+    }
+    var playBtn = document.getElementById('btnPlay');
+    if (playBtn && !playBtn.__reveladoBound) {
+      playBtn.__reveladoBound = true;
+      playBtn.addEventListener('click', function(e) {
+        if (ov) { ov.classList.remove('active'); ov.style.display = 'none'; }
+        var home = document.getElementById('screenHome');
+        var game = document.getElementById('screenGame');
+        if (home) home.classList.remove('active');
+        if (game) game.classList.add('active');
+      }, false);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ensurePlayWorks, { once: true });
+  } else {
+    ensurePlayWorks();
+  }
+})();
+</script>
+
+<script>
+(function() {
+  if (window.__reveladoAudioEngine) return;
+  window.__reveladoAudioEngine = true;
+
+  var Ctx = window.AudioContext || window.webkitAudioContext;
+  var ctx = null;
+  var masterGain = null;
+  var mode = 'none'; // 'none' | 'intro' | 'suspense' | 'expectation'
+  var stepTimer = null;
+  var stepIdx = 0;
+  var unlocked = false;
+
+  function isMuted() {
+    var btn = document.getElementById('btnSound');
+    if (btn && btn.textContent && btn.textContent.indexOf('🔇') !== -1) return true;
+    try { return window.localStorage.getItem('revelado_sound_v7_8') === '0'; } catch (_) { return false; }
+  }
+
+  function ensureCtx() {
+    if (!Ctx) return null;
+    if (!ctx) {
+      ctx = new Ctx();
+      masterGain = ctx.createGain();
+      masterGain.gain.value = 0.22;
+      masterGain.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(function(){});
+    }
+    return ctx;
+  }
+
+  function playNote(freq, dur, type, vol, detune) {
+    if (isMuted()) return;
+    var c = ensureCtx();
+    if (!c || !masterGain) return;
+    try {
+      var now = c.currentTime;
+      var osc = c.createOscillator();
+      var g = c.createGain();
+      osc.type = type || 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      if (detune) osc.detune.setValueAtTime(detune, now);
+
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(vol || 0.08, now + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      osc.connect(g);
+      g.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    } catch (_) {}
+  }
+
+  function clearTimer() {
+    if (stepTimer) {
+      clearInterval(stepTimer);
+      stepTimer = null;
+    }
+  }
+
+  function setMode(nextMode) {
+    if (mode === nextMode && stepTimer) return;
+    mode = nextMode;
+    stepIdx = 0;
+    clearTimer();
+    if (mode === 'none' || isMuted()) return;
+
+    if (mode === 'intro') {
+      var introNotes = [261.63, 329.63, 392.00, 523.25, 392.00, 440.00, 493.88, 523.25];
+      var tickIntro = function() {
+        if (isMuted() || mode !== 'intro') return;
+        var n = introNotes[stepIdx % introNotes.length];
+        playNote(n, 0.42, 'triangle', 0.09);
+        playNote(n * 0.5, 0.55, 'sine', 0.06);
+        stepIdx++;
+      };
+      tickIntro();
+      stepTimer = setInterval(tickIntro, 420);
+    } else if (mode === 'suspense') {
+      var suspNotes = [110.00, 116.54, 110.00, 103.83];
+      var tickSusp = function() {
+        if (isMuted() || mode !== 'suspense') return;
+        var n = suspNotes[stepIdx % suspNotes.length];
+        playNote(n, 0.65, 'sawtooth', 0.032, -6);
+        playNote(n * 2, 0.35, 'sine', 0.025, 5);
+        stepIdx++;
+      };
+      tickSusp();
+      stepTimer = setInterval(tickSusp, 680);
+    } else if (mode === 'expectation') {
+      var expNotes = [220.00, 233.08, 246.94, 261.63, 277.18, 293.66, 311.13, 329.63];
+      var tickExp = function() {
+        if (isMuted() || mode !== 'expectation') return;
+        var base = expNotes[Math.min(stepIdx, expNotes.length - 1)];
+        var speed = Math.max(170, 380 - stepIdx * 24);
+        playNote(base, 0.24, 'sawtooth', 0.045, 4);
+        playNote(base * 1.5, 0.2, 'triangle', 0.035, -4);
+        stepIdx++;
+        clearTimer();
+        if (mode === 'expectation') {
+          stepTimer = setInterval(tickExp, speed);
+        }
+      };
+      tickExp();
+    }
+  }
+
+  function syncModeFromUI() {
+    var home = document.getElementById('screenHome');
+    var game = document.getElementById('screenGame');
+    var suspBar = document.getElementById('suspenseBar');
+    if (game && game.classList.contains('active')) {
+      var txt = suspBar ? (suspBar.textContent || '') : '';
+      if (txt.toLowerCase().indexOf('suspense') !== -1 || txt.toLowerCase().indexOf('confirmada') !== -1) {
+        setMode('expectation');
+      } else {
+        setMode('suspense');
+      }
+    } else if (home && home.classList.contains('active')) {
+      setMode('intro');
+    } else {
+      setMode('none');
+    }
+  }
+
+  function unlockAndSync() {
+    unlocked = true;
+    ensureCtx();
+    syncModeFromUI();
+  }
+
+  ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(function(ev) {
+    window.addEventListener(ev, unlockAndSync, { passive: true });
+  });
+
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.closest && t.closest('#btnSound')) {
+      setTimeout(function() {
+        if (isMuted()) {
+          clearTimer();
+        } else if (unlocked) {
+          var prev = mode;
+          mode = 'none';
+          setMode(prev === 'none' ? 'intro' : prev);
+          syncModeFromUI();
+        }
+      }, 40);
+      return;
+    }
+    if (t.closest && t.closest('#btnPlay')) {
+      setTimeout(function() { setMode('suspense'); }, 60);
+    }
+    if (t.closest && t.closest('#optionsGrid .opt-btn')) {
+      setTimeout(syncModeFromUI, 80);
+    }
+    if (t.closest && (t.closest('#btnHomeTop') || t.closest('#btnBackHome'))) {
+      setTimeout(function() { setMode('intro'); }, 60);
+    }
+  }, true);
+
+  var obsTarget = document.getElementById('suspenseBar');
+  if (obsTarget && window.MutationObserver) {
+    new MutationObserver(function() {
+      if (unlocked) syncModeFromUI();
+    }).observe(obsTarget, { childList: true, characterData: true, subtree: true });
+  }
+
+  window.addEventListener('DOMContentLoaded', function() {
+    setTimeout(syncModeFromUI, 120);
+  });
+})();
+</script>
+
 </body>
 </html>
